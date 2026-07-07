@@ -3,29 +3,29 @@ from .capabilities import HealCapability, TransformCapability
 
 
 class Sproutling(Creature, HealCapability):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__("Sproutling", "Grass")
 
-    def attack(self):
+    def attack(self) -> str:
         return (f"{self._name} uses Vine Whip!")
 
-    def heal(self):
+    def heal(self) -> str:
         return (f"{self._name} heals itself for a small amount")
 
 
 class Bloomelle(Creature, HealCapability):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__("Bloomelle", "Grass/Fairy")
 
-    def attack(self):
+    def attack(self) -> str:
         return (f"{self._name} uses Petal Dance!")
 
-    def heal(self):
+    def heal(self) -> str:
         return (f"{self._name} heals itself and others for a large amount")
 
 
 class Shiftling(Creature, TransformCapability):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__("Shiftling", "Normal")
         self._is_transformed = False
 
@@ -57,7 +57,7 @@ class Shiftling(Creature, TransformCapability):
 
 
 class Morphagon(Creature, TransformCapability):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__("Morphagon", "Normal/Dragon")
         self._is_transformed = False
 

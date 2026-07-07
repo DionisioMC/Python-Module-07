@@ -1,4 +1,6 @@
 from ex1 import HealingCreatureFactory, TransformCreatureFactory
+from ex1.capabilities import HealCapability, TransformCapability
+from typing import cast
 
 
 def test_healing(factory: HealingCreatureFactory):
@@ -7,12 +9,12 @@ def test_healing(factory: HealingCreatureFactory):
     base = factory.create_base()
     print(base.describe())
     print(base.attack())
-    print(base.heal())
+    print(cast(HealCapability, base).heal())
     print("evolved:")
     evo = factory.create_evolved()
     print(evo.describe())
     print(evo.attack())
-    print(evo.heal())
+    print(cast(HealCapability, evo).heal())
 
 
 def test_transform(factory: TransformCreatureFactory):
@@ -21,16 +23,16 @@ def test_transform(factory: TransformCreatureFactory):
     base = factory.create_base()
     print(base.describe())
     print(base.attack())
-    print(base.transform())
+    print(cast(TransformCapability, base).transform())
     print(base.attack())
-    print(base.revert())
+    print(cast(TransformCapability, base).revert())
     print("evolved:")
     evo = factory.create_evolved()
     print(evo.describe())
     print(evo.attack())
-    print(evo.transform())
+    print(cast(TransformCapability, evo).transform())
     print(evo.attack())
-    print(evo.revert())
+    print(cast(TransformCapability, evo).revert())
 
 
 if __name__ == "__main__":

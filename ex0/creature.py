@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 
 
 class Creature(ABC):
-    def __init__(self, name, type):
+    def __init__(self, name, type) -> None:
         self._name = name
         self._type = type
 
